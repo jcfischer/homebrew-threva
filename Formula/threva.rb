@@ -15,8 +15,8 @@ class Threva < Formula
   end
 
   resource "adapters" do
-    url "https://github.com/the-metafactory/cortex-desk-adapters/archive/refs/tags/v0.2.0.tar.gz"
-    sha256 "af398436505044b4b79a62bafb2570aee96d39f1cddfa29ee837c13c7c47f679"
+    url "https://github.com/the-metafactory/cortex-desk-adapters/archive/refs/tags/v0.4.0.tar.gz"
+    sha256 "b342f63381d4f6072fbc2ddf70b13ba8f35f5cd0e2ce4cc5c91904aa4c504148"
   end
 
   def cortex_tag
