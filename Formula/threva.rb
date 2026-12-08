@@ -1,8 +1,8 @@
 class Threva < Formula
   desc "Local workspace for mail, meetings, and ongoing projects"
   homepage "https://github.com/jcfischer/threva-app"
-  url "https://github.com/jcfischer/threva-app/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "c2569955c5920953f52383ba11fb36065537d2cc056137e433c309d2e94546be"
+  url "https://github.com/jcfischer/threva-app/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "22c79543a93cc7fec759b507552afcc994ff7d48f59a309965db8ed8686cd397"
   license "AGPL-3.0-only"
 
   depends_on "bun"
@@ -10,8 +10,8 @@ class Threva < Formula
   depends_on "nats-server"
 
   resource "cortex" do
-    url "https://github.com/the-metafactory/cortex/archive/refs/tags/v6.37.1.tar.gz"
-    sha256 "d7140dc4954c0e50d1b50c391f14912299ba20a279d8305562c3f84176fe3291"
+    url "https://github.com/the-metafactory/cortex/archive/refs/tags/v6.38.0.tar.gz"
+    sha256 "e1b23fbd3536bd313487c2cc303d1c316e95a9d51b8cff1db225d412c222f5a7"
   end
 
   resource "adapters" do
@@ -88,7 +88,7 @@ class Threva < Formula
     assert_path_exists libexec/"cortex/src/cortex.ts"
     assert_path_exists libexec/"adapters/bin/desk-imap.ts"
     assert_path_exists pkgshare/"source/threva-app-v#{version}.tar.gz"
-    assert_path_exists pkgshare/"source/cortex-v6.37.1.tar.gz"
+    assert_path_exists pkgshare/"source/cortex-v6.38.0.tar.gz"
     assert_match "Usage", shell_output("#{bin}/threva launch 2>&1", 2)
   end
 end
