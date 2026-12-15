@@ -1,8 +1,8 @@
 class Threva < Formula
   desc "Local workspace for mail, meetings, and ongoing projects"
   homepage "https://github.com/jcfischer/threva-app"
-  url "https://github.com/jcfischer/threva-app/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "22c79543a93cc7fec759b507552afcc994ff7d48f59a309965db8ed8686cd397"
+  url "https://github.com/jcfischer/threva-app/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "7481537bc6530e50ab7af73a24d40e53d735c089e62b16cd71e44de592f0ed51"
   license "AGPL-3.0-only"
 
   depends_on "bun"
@@ -10,13 +10,13 @@ class Threva < Formula
   depends_on "nats-server"
 
   resource "cortex" do
-    url "https://github.com/the-metafactory/cortex/archive/refs/tags/v6.38.0.tar.gz"
-    sha256 "e1b23fbd3536bd313487c2cc303d1c316e95a9d51b8cff1db225d412c222f5a7"
+    url "https://github.com/the-metafactory/cortex/archive/refs/tags/v6.69.0.tar.gz"
+    sha256 "889dae7c6306a21ef46591acbe4dac683ccbbdd38e2dd736f6513b405c425f98"
   end
 
   resource "adapters" do
-    url "https://github.com/the-metafactory/cortex-desk-adapters/archive/refs/tags/v0.4.0.tar.gz"
-    sha256 "b342f63381d4f6072fbc2ddf70b13ba8f35f5cd0e2ce4cc5c91904aa4c504148"
+    url "https://github.com/the-metafactory/cortex-desk-adapters/archive/refs/tags/v0.6.0.tar.gz"
+    sha256 "c155eb61d7d4c352a20251d8a957c38468ef604fb46548a3582faed1250d59fd"
   end
 
   def cortex_tag
@@ -84,11 +84,18 @@ class Threva < Formula
   end
 
   test do
+    require "json"
+
     assert_path_exists libexec/"ui/index.html"
     assert_path_exists libexec/"cortex/src/cortex.ts"
     assert_path_exists libexec/"adapters/bin/desk-imap.ts"
     assert_path_exists pkgshare/"source/threva-app-v#{version}.tar.gz"
-    assert_path_exists pkgshare/"source/cortex-v6.38.0.tar.gz"
+    assert_path_exists pkgshare/"source/cortex-#{cortex_tag}.tar.gz"
+    detail = libexec/"adapters/bin/desk-mail-detail.ts"
+    assert_path_exists detail
+    request = '{"action":"detail","account":"other","messageId":"fixture@example.test"}'
+    answer = pipe_output("#{Formula["bun"].opt_bin}/bun #{detail} --account fixture", request, 0)
+    assert_equal({ "account" => "other", "messageId" => "fixture@example.test", "status" => "unknown" }, JSON.parse(answer))
     assert_match "Usage", shell_output("#{bin}/threva launch 2>&1", 2)
   end
 end

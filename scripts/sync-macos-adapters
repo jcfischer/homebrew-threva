@@ -8,7 +8,7 @@ stable.mkpath
 mac = Pathname(ARGV.fetch(0))
 builds = {
   "desk-calendar-mac"             => %w[build.sh main.swift Info.plist entitlements.plist],
-  "desk-calendar-availability-v1" => %w[build-availability.sh availability-reader.swift AvailabilityInfo.plist entitlements.plist],
+  "desk-calendar-availability-v1" => %w[build-availability.sh availability/main.swift calendar-window.swift AvailabilityInfo.plist entitlements.plist],
   "desk-reminders-mac"            => %w[build-reminders.sh reminders.swift reminders-Info.plist reminders-entitlements.plist],
 }
 builds.each do |binary, files|
