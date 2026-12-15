@@ -84,6 +84,8 @@ class Threva < Formula
   end
 
   test do
+    require "json"
+
     assert_path_exists libexec/"ui/index.html"
     assert_path_exists libexec/"cortex/src/cortex.ts"
     assert_path_exists libexec/"adapters/bin/desk-imap.ts"
@@ -93,7 +95,7 @@ class Threva < Formula
     assert_path_exists detail
     request = '{"action":"detail","account":"other","messageId":"fixture@example.test"}'
     answer = pipe_output("#{Formula["bun"].opt_bin}/bun #{detail} --account fixture", request, 0)
-    assert_equal '{"account":"other","messageId":"fixture@example.test","status":"unknown"}', answer
+    assert_equal({ "account" => "other", "messageId" => "fixture@example.test", "status" => "unknown" }, JSON.parse(answer))
     assert_match "Usage", shell_output("#{bin}/threva launch 2>&1", 2)
   end
 end
